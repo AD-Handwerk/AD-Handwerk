@@ -27,3 +27,16 @@
     e.viewTransition.finished.finally(() => { delete root.dataset.vt; });
   });
 })();
+
+// Zurück-Pfeil oben links (a.page-back-btn): echte Zurück-Navigation zur vorherigen Seite der Website.
+// Kommt man von außen (Google, Link, direkt eingegeben), führt er wie bisher zur Startseite.
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.page-back-btn');
+  if (!a) return;
+  let vonHier = false;
+  try { vonHier = document.referrer && new URL(document.referrer).origin === location.origin && document.referrer !== location.href; } catch (_) {}
+  if (vonHier && history.length > 1) {
+    e.preventDefault();
+    history.back();
+  }
+});
