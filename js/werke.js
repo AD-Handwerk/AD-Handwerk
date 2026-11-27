@@ -626,3 +626,20 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   window.addEventListener('load', plane);
   plane();
 })();
+
+// Handy: jedes Werk hüpft einmal kurz, wenn es zum ersten Mal ins Bild kommt – zeigt, dass man es antippen kann
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  const werke = document.querySelectorAll('.regal-wrap-mobil .regal-produkt');
+  let warteschlange = 0;
+  const io = new IntersectionObserver(eintraege => {
+    eintraege.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target, verz = 250 + (warteschlange++ % 4) * 160;
+      setTimeout(() => { el.classList.add('hupf'); setTimeout(() => el.classList.remove('hupf'), 800); }, verz);
+      setTimeout(() => { warteschlange = Math.max(0, warteschlange - 1); }, verz);
+    });
+  }, { threshold: 0.9 });
+  werke.forEach(w => io.observe(w));
+})();

@@ -143,10 +143,25 @@ if (intro && intro.style.display !== 'none') {
     const beigeTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--beige-top')) || 99999;
     const scrollY = window.scrollY;
     const onTerra = (scrollY + closeCenterY) >= terraTop && (scrollY + closeCenterY) <= beigeTop;
-    popup.classList.toggle('on-terra', onTerra);
+    if (popup.classList.contains('on-terra') !== onTerra) popup.classList.toggle('on-terra', onTerra);
   }
-  new MutationObserver(checkTerra).observe(popup, { attributes: true, attributeFilter: ['class'] });
+  // Nur auf Änderungen von visible/docked reagieren – NICHT auf on-terra selbst. Sonst Endlosschleife im Dunkelmodus:
+  // on-terra tauscht dort die Blasen-Grafik, kurz verschiebt sich das X, on-terra kippt zurück, und so weiter (Seite hängt).
+  let letzteKlassen = '';
+  new MutationObserver(() => {
+    const k = popup.className.replace(/\bon-terra\b/, '').trim();
+    if (k === letzteKlassen) return;
+    letzteKlassen = k;
+    checkTerra();
+  }).observe(popup, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('scroll', checkTerra, { passive: true });
+  // Kurz vor dem Seitenende (unter 260 px) den kleinen Kreis ausblenden – auch bei schnellem Scrollen ins Überscrollen
+  function pruefeEnde() {
+    const rest = document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
+    popup.classList.toggle('nah-unten', rest < 260);
+  }
+  window.addEventListener('scroll', pruefeEnde, { passive: true });
+  window.addEventListener('resize', pruefeEnde, { passive: true });
   window.addEventListener('resize', checkTerra, { passive: true });
   setTimeout(checkTerra, 200);
 
@@ -266,3 +281,17 @@ document.getElementById('notFoundClose').addEventListener('click', () => {
 
 // iOS-Safari zeigt :active (Tipp-Rückmeldung) nur, wenn irgendwo ein touchstart-Handler hängt
 document.addEventListener('touchstart', function () {}, { passive: true });
+
+// Startseite: „(Home)“ oben ist wie auf den anderen Seiten antippbar und führt zum Menü (Terracotta-Fläche)
+(function () {
+  const label = document.querySelector('.start-nav-home');
+  const ziel = document.querySelector('.start-nav-menu');
+  if (!label || !ziel) return;
+  label.classList.add('label-menue');
+  label.setAttribute('role', 'button');
+  label.setAttribute('tabindex', '0');
+  label.setAttribute('aria-label', 'Zum Menü');
+  const geh = () => window.scrollTo({ top: ziel.getBoundingClientRect().top + window.scrollY - 20, behavior: 'smooth' });
+  label.addEventListener('click', geh);
+  label.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); geh(); } });
+})();

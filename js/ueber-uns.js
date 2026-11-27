@@ -246,11 +246,10 @@ navBackdrop.addEventListener('click', closeNav);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
 
 // ── Lampen Gimmick ──
-document.getElementById('lampeToggle').addEventListener('mouseenter', () => {
-  document.body.classList.add('lights-out');
-});
-document.getElementById('lampeToggle').addEventListener('mouseleave', () => {
-  document.body.classList.remove('lights-out');
+// Computer: Klick auf die Lampe schaltet sie aus und wieder ein (am Handy übernimmt das der Block weiter unten)
+document.getElementById('lampeToggle').addEventListener('click', () => {
+  if (window.matchMedia('(max-width: 768px)').matches) return;
+  document.body.classList.toggle('lights-out');
 });
 
 // ── Impressum ──
@@ -460,7 +459,7 @@ document.getElementById('lampeToggle').addEventListener('mouseleave', () => {
     if (!mobil.matches) return;
     const r = rahmen.getBoundingClientRect();
     const mitte = r.top + r.height / 2;
-    setze(mitte > window.innerHeight * 0.2 && mitte < window.innerHeight * 0.6);
+    setze(mitte < window.innerHeight * 0.6);   // an, sobald der Rahmen hochgescrollt ist; bleibt beim Weiterscrollen an, aus erst beim Zurückscrollen
   }
   function plane() { if (!geplant) { geplant = true; requestAnimationFrame(pruefe); } }
   window.addEventListener('scroll', plane, { passive: true });

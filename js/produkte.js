@@ -103,7 +103,11 @@ const PRODUKTE = {
     jahr: '2024',
     liste: ['Tonware gebrannt', 'Rakutechnik', 'Glasur grün'],
     masse: 'H 30 cm · Ø 22 cm',
-    fotos: []
+    freisteller: 'media/produkte/foto_laterne-zwiebel',
+    fotos: [
+      { src: 'media/fotos/DSC07324.jpg', alt: 'Zwiebel-Laterne mit Kranz und Henkel', pos: '50% 50%' },
+      { src: 'media/fotos/DSC07326.jpg', alt: 'Zwiebel-Laterne leuchtend in Abendstimmung', pos: '50% 50%' }
+    ]
   },
   'schneemann': {
     titel: 'Schneemann',
@@ -116,6 +120,99 @@ const PRODUKTE = {
       foto(8484, 'Schneemann, Seitenansicht'),
       foto(8485, 'Schneemann mit schwarzem Hut'),
       foto(4303, 'Schneemann zwischen Tannenzweigen und Zapfen')
+    ]
+  },
+  'laterne-gruen': {
+    titel: 'Grüne Laterne',
+    jahr: '[Jahr]',
+    liste: ['Tonware gebrannt', 'Rakutechnik', 'Glasur grün'],
+    masse: '[Maße]',
+    freisteller: 'media/produkte/foto_laterne-gruen',
+    fotos: [
+      { src: 'media/fotos/DSC07316.jpg', alt: 'Grüne Laterne mit Henkel auf weißer Platte', pos: '50% 50%' },
+      { src: 'media/fotos/DSC07520.jpg', alt: 'Grüne Laterne im Detail mit Zweig', pos: '50% 45%' }
+    ]
+  },
+  'pilz': {
+    titel: 'Pilzmännchen',
+    jahr: '[Jahr]',
+    liste: ['Tonware gebrannt', 'Rakutechnik', 'Glasur weiß'],
+    masse: '[Maße]',
+    freisteller: 'media/produkte/foto_pilz',
+    fotos: [
+      { src: 'media/fotos/DSC07452.jpg', alt: 'Pilzmännchen mit oranger Nase', pos: '50% 60%' },
+      { src: 'media/fotos/DSC07460.jpg', alt: 'Pilzmännchen im Korb mit Moos', pos: '50% 50%' }
+    ]
+  },
+  'pinguin': {
+    titel: 'Rabe',
+    jahr: '[Jahr]',
+    liste: ['Tonware gebrannt', 'Rakutechnik', 'Glasur schwarz-weiß'],
+    masse: '[Maße]',
+    freisteller: 'media/produkte/foto_pinguin',
+    fotos: [
+      { src: 'media/fotos/DSC07477.jpg', alt: 'Rabe mit hellblauem Schal', pos: '50% 50%' },
+      { src: 'media/fotos/DSC07474.jpg', alt: 'Mehrere Raben mit Federn', pos: '50% 40%' }
+    ]
+  },
+  'elch': {
+    titel: 'Elch',
+    jahr: '[Jahr]',
+    liste: ['Tonware gebrannt', 'Handaufbau', 'Glasur weiß'],
+    masse: '[Maße]',
+    freisteller: 'media/produkte/foto_elch',
+    fotos: [
+      { src: 'media/fotos/DSC07335.jpg', alt: 'Elch mit bunter Mütze und Schal', pos: '50% 50%' },
+      { src: 'media/fotos/DSC07263.jpg', alt: 'Elch mit roter Mütze und Brille vor einer Tanne', pos: '50% 40%' },
+      { src: 'media/fotos/DSC07259.jpg', alt: 'Zwei Elche auf einer Kiste mit Tanne', pos: '50% 45%' },
+      { src: 'media/fotos/DSC07260.jpg', alt: 'Elche zwischen Moos und Tanne', pos: '50% 45%' },
+      { src: 'media/fotos/DSC07258.jpg', alt: 'Elche mit Mützen vor grauer Wand', pos: '50% 45%' },
+      { src: 'media/fotos/DSC07272.jpg', alt: 'Elch in einem Topf mit kleiner Tanne', pos: '50% 45%' }
+    ]
+  },
+  'vogel': {
+    titel: 'Engel',
+    jahr: '[Jahr]',
+    liste: ['Tonware gebrannt', 'Rakutechnik', 'Glasur schwarz'],
+    masse: '[Maße]',
+    freisteller: 'media/produkte/foto_vogel',
+    fotos: [
+      { src: 'media/fotos/DSC07408.jpg', alt: 'Engel mit gelbem Schnabel und Federflügeln, zum Aufhängen', pos: '50% 45%' },
+      { src: 'media/fotos/DSC07583.jpg', alt: 'Engel mit Draht-Spiralen im Detail', pos: '50% 40%' }
+    ]
+  },
+  'vase-tuerkis': {
+    titel: 'Vase Türkis',
+    jahr: '[Jahr]',
+    liste: ['Tonware gebrannt', 'Rakutechnik', 'Glasur türkis'],
+    masse: '[Maße]',
+    freisteller: 'media/produkte/foto_vase-tuerkis',
+    fotos: [
+      { src: 'media/fotos/DSC07342.jpg', alt: 'Vase mit schwarzem Rand und türkiser Craquelé-Glasur, mit Zweig', pos: '50% 50%' },
+      { src: 'media/fotos/DSC07240.jpg', alt: 'Vase mit Zweig auf weißem Stoff', pos: '50% 50%' }
+    ]
+  },
+  'schale-punkte': {
+    titel: 'Schale mit Perlenrand',
+    jahr: '[Jahr]',
+    liste: ['Tonware gebrannt', 'Rakutechnik', 'Glasur weiß-schwarz'],
+    masse: '[Maße]',
+    freisteller: 'media/produkte/foto_schale-punkte',
+    fotos: [
+      foto(8475, 'Schale mit Perlenrand'),
+      foto(8476, 'Schale mit Perlenrand, weitere Ansicht'),
+      foto(8477, 'Schale mit Perlenrand, Seitenansicht'),
+      foto(8478, 'Schale mit Perlenrand im Detail')
+    ]
+  },
+  'duftlampe': {
+    titel: 'Duftlampe',
+    jahr: '[Jahr]',
+    liste: ['Tonware gebrannt', 'Rakutechnik', 'Glasur weiß'],
+    masse: '[Maße]',
+    freisteller: 'media/produkte/foto_duftlampe',
+    fotos: [
+      { src: 'media/fotos/DSC07329.jpg', alt: 'Duftlampe mit Füßen und Öffnung für das Teelicht', pos: '50% 50%' }
     ]
   }
 };
