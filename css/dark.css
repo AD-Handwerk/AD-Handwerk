@@ -47,7 +47,7 @@ html:has(#ueber-top), html:has(#ueber-top) body { background: var(--hero-rosa); 
 .foto-close img:not(.back-hover-circle) { filter: brightness(0) invert(0.769) sepia(0.261) saturate(0.924) hue-rotate(-10.5deg) brightness(0.830); }
 
 /* Zeichnungen, die selbst weiß gemalt sind: eigene Dunkel-Fassungen mit Beige statt Weiß */
-.ueber-rahmen { content: url('../media/ad_grafik_ueber-uns_bilderrahmen-dark.svg'); }
+.ueber-rahmen { content: url('../media/ad_grafik_ueber-uns_bilderrahmen-dark.svg?v=2'); }
 .panel-figure, .panel-center-logo img { content: url('../media/ad_grafik_ueber-uns_logo-groß-dark.svg'); }
 
 /* ── Terracotta als Text → helleres Terracotta, damit es auf Dunkel lesbar bleibt ── */
@@ -82,7 +82,6 @@ html:has(#ueber-top), html:has(#ueber-top) body { background: var(--hero-rosa); 
 
 /* ── Über uns Hero: Zeichnung etwas gedämpft, damit sie nicht grell auf dem dunklen Grund steht ── */
 .ueber-grafik { filter: brightness(0.82) saturate(0.95); }
-.ueber-foto { filter: brightness(0.9); }
 .ueber-body { color: var(--taupe); }
 
 /* ── Fred- und Doris-Fenster: Pastell abdunkeln, sonst sind sie in der Nacht grell ── */
@@ -137,7 +136,6 @@ body::after { background: #A64F32; }
 
 /* Handy: der Pop-up-Kreis ist über Terracotta dunkel -> das X dort hellgrau (dunkles X wäre unsichtbar) */
 @media (max-width: 768px) {
-  .home-popup.on-terra .home-popup-close img:not(.back-hover-circle) { filter: brightness(0) invert(0.7) sepia(0.12) saturate(0.6) !important; }
 }
 
 /* ── Über uns, Fred- und Doris-Fenster: dunkelgraue Fläche wie der Header, Grafik und Texte hellgrau (Grau der Männchen) ── */
@@ -220,7 +218,7 @@ body::after { background: #A64F32; }
 .foto-close img:not(.back-hover-circle) { filter: var(--terra-filter) !important; }
 
 /* Über uns: Lampenschein größer (gleicher Mittelpunkt bei 23 % / 72,5 %) */
-.ueber-rahmen-wrap .lampen-schein { left: calc(23% - 55vw); top: calc(72.5% - 55vw); width: 110vw; height: 110vw; }   /* quadratisch -> runder Schein ohne Kanten */
+@media (max-width: 768px) { .ueber-rahmen-wrap .lampen-schein { left: calc(23% - 55vw); top: calc(72.5% - 55vw); width: 110vw; height: 110vw; } }   /* nur Handy: am Computer wäre der Schein riesig und verlängert die Seite */
 
 /* Startseite: Punkte-Hintergrund im Dunkeln dezenter (hell: 0.3) */
 .dots { opacity: 0.12; }
@@ -237,7 +235,7 @@ img.regal-svg[src*="regal_mobile_ende"] { content: url('../media/ad_grafik_werke
 .werke-wave svg path, .werke-welle-oben-kante svg path { fill: var(--flaeche) !important; }
 .werke-welle-oben-fuell { background: var(--flaeche) !important; }
 /* Hover-Schild über den Werken (Computer) */
-.produkt-label { background: #2C2321; color: var(--sand); }
+.produkt-label { background: none; color: var(--terra); }
 /* Werk-Pop-up am Computer: dunkelgraue Fläche statt Beige/Terracotta, Schrift hellgrau */
 .produkt-overlay, .produkt-overlay.terracotta { background: #2C2321 !important; }
 .produkt-overlay .produkt-titel, .produkt-overlay .produkt-jahr, .produkt-overlay .produkt-liste,
@@ -272,3 +270,8 @@ html:has(.regal-wrap) body { display: flow-root; }
 }
 .produkt-overlay:not(.pop-infoseite) .pop-pfeil:hover img.pop-pfeil-icon { filter: var(--terra-filter) !important; }
 .produkt-overlay:not(.pop-infoseite) .pop-punkt { background: #F7F5F2; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4)); }
+
+/* Kontakt-Block im Dunkelmodus: Titel dunkles Terracotta, Angaben hellgrau */
+.kontakt-block { color: var(--sand); }
+
+

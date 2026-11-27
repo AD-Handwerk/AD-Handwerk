@@ -301,7 +301,6 @@ body::before {
   width: calc(var(--h) * 0.4);
   height: calc(var(--h) * 0.4);
   clip-path: url(#blobClip);
-  background: rgba(191, 94, 59, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -398,16 +397,12 @@ body::before {
 /* Schritt 2: Foto im Blob */
 .produkt-foto-wrap {
   position: relative;
-  width: calc(var(--h) * 0.5);
-  aspect-ratio: 1;
   clip-path: url(#blobClip);
   background: rgba(247, 245, 242, 0.14);
 }
 
 .produkt-foto {
   display: block;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
 }
 
@@ -435,7 +430,6 @@ body::before {
 .produkt-foto-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
 }
 
 .produkt-foto-nav[hidden] { display: none; }
@@ -474,8 +468,6 @@ body::before {
 .produkt-dots i.aktiv { opacity: 1; }
 
 .produkt-titel-klein {
-  margin: 0;
-  font-size: clamp(20px, calc(var(--h) * 0.032), 30px);
   line-height: 1.15;
 }
 
@@ -492,11 +484,6 @@ body::before {
     --h: min(88vh, 150vw);
   }
 
-  .produkt-step { width: 72%; }
-  .produkt-illu-wrap { width: calc(var(--h) * 0.34); height: calc(var(--h) * 0.34); }
-  .produkt-btn-fotos { margin-top: calc(var(--h) * 0.03); }
-  .produkt-titel { margin-top: calc(var(--h) * 0.04); }
-  .produkt-liste { margin-top: calc(var(--h) * 0.05); }
   .produkt-close { bottom: 5%; }
   .produkt-label { display: none; }
 }
@@ -505,28 +492,21 @@ body::before {
 .produkt-overlay.schritt2 { padding-bottom: 14%; }   /* Platz für X + Zurück unten */
 
 .produkt-foto-wrap {
-  width: calc(var(--h) * 0.58);
-  height: calc(var(--h) * 0.58);
   aspect-ratio: auto;
 }
 
 /* Foto selbst: etwas kleiner als der helle Blob dahinter, so bleibt ein Rand */
 .produkt-foto {
   position: absolute;
-  inset: 7%;
-  width: 86%;
-  height: 86%;
 }
 
-.produkt-foto-nav { margin-top: calc(var(--h) * 0.015); gap: 4px; }
+.produkt-foto-nav { gap: 4px; }
 .produkt-titel-klein { margin: calc(var(--h) * 0.02) 0 0; }
-.produkt-btn-anfragen { margin-top: calc(var(--h) * 0.02); }
 
 /* Zurück-Pfeil links neben dem X (X bleibt in beiden Schritten an derselben Stelle) */
 .produkt-zurueck {
   position: absolute;
   bottom: 7%;
-  left: calc(50% - 44px - 16px);
   width: 44px;
   height: 44px;
   padding: 0;
@@ -563,11 +543,9 @@ body::before {
 .produkt-overlay.terracotta .produkt-masse { color: #F7F5F2; }   /* volles Beige statt Taupe: besserer Kontrast auf Terracotta */
 
 /* ── Foto-Schritt nach der PS-Skizze: größeres Foto, echter Blob, Hover der Symbole ── */
-.produkt-overlay.schritt2 { padding: 3% 0 14%; }
 
 /* Foto-Bereich: bis 66 % der Overlay-Höhe, am Handy höchstens 80 % der Breite (sonst läuft er aus dem Blob) */
 .produkt-foto-wrap {
-  --foto: min(calc(var(--h) * 0.66), calc(var(--w) * 0.8));
   width: var(--foto);
   height: var(--foto);
 }
@@ -580,9 +558,7 @@ body::before {
   clip-path: url(#blobClip);
 }
 
-.produkt-foto-nav { margin-top: calc(var(--h) * 0.012); }
 .produkt-titel-klein {
-  margin-top: calc(var(--h) * 0.012);
   font-size: clamp(22px, calc(var(--h) * 0.032), 30px);
 }
 .produkt-btn-anfragen { margin-top: calc(var(--h) * 0.012); }
@@ -594,15 +570,8 @@ body::before {
 }
 
 /* Foto-Schritt: Pfeile/Punkte und Titel weiter unten (mehr Luft unter dem Foto, weniger Leere über dem X) */
-.produkt-overlay.schritt2 { padding: 3% 0 12%; }
-.produkt-foto-nav { margin-top: calc(var(--h) * 0.05); }
-.produkt-titel-klein { margin-top: calc(var(--h) * 0.028); }
 
 /* Foto größer (72 % der Overlay-Höhe); Abstände darunter etwas gestrafft, damit alles ins Overlay passt */
-.produkt-overlay.schritt2 { padding: 2% 0 12%; }
-.produkt-foto-wrap { --foto: min(calc(var(--h) * 0.72), calc(var(--w) * 0.84)); }
-.produkt-foto-nav { margin-top: calc(var(--h) * 0.035); }
-.produkt-titel-klein { margin-top: calc(var(--h) * 0.02); }
 
 /* Foto nochmals größer: Pop-up am Desktop etwas größer (96 %), Foto 75 % der Höhe,
    X/Zurück ein Stück tiefer, damit mehr Platz nach oben bleibt */
@@ -613,20 +582,11 @@ body::before {
 .produkt-close,
 .produkt-zurueck { bottom: 4.5%; }
 
-.produkt-overlay.schritt2 { padding: 2% 0 9%; }
-.produkt-foto-wrap { --foto: min(calc(var(--h) * 0.75), calc(var(--w) * 0.86)); }
-.produkt-foto-nav { margin-top: calc(var(--h) * 0.03); }
-.produkt-titel-klein { margin-top: calc(var(--h) * 0.018); }
 
 /* Foto-Schritt: Pfeile/Punkte und Titel weiter nach unten – Inhalt sitzt unten bündig über X/Zurück,
-   mehr Abstand zwischen Foto und Pfeilen */
-.produkt-overlay.schritt2 { align-items: flex-end; padding: 0 0 9%; }
-.produkt-foto-nav { margin-top: calc(var(--h) * 0.055); }
-.produkt-titel-klein { margin-top: calc(var(--h) * 0.03); }
 
 /* Foto nicht mehr oben angeschnitten: Inhalt wieder mittig im Blob, Foto 70 % der Höhe, Abstände darunter moderat */
-.produkt-overlay.schritt2 { align-items: center; padding: 4% 0 10%; }
-.produkt-foto-wrap { --foto: min(calc(var(--h) * 0.70), calc(var(--w) * 0.84)); }
+.produkt-overlay.schritt2 { align-items: center; }
 .produkt-foto-nav { margin-top: calc(var(--h) * 0.03); }
 .produkt-titel-klein { margin-top: calc(var(--h) * 0.015); }
 
@@ -639,7 +599,6 @@ body::before {
 .produkt-overlay.schritt2 { padding: 4.5% 0 12%; }
 
 /* Foto-Schritt ohne Titel: Foto dafür größer (75 % der Höhe) */
-.produkt-foto-wrap { --foto: min(calc(var(--h) * 0.75), calc(var(--w) * 0.86)); }
 
 /* Ring/Blob hinter Foto und Objekt: schwarze Füllung mit Transparenz (statt hell) */
 .produkt-foto-wrap,
@@ -647,22 +606,18 @@ body::before {
 
 /* ── Foto-Schritt: Pfeile links und rechts neben dem Foto, keine Punkte ── */
 .produkt-foto-stage {
-  display: flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
 }
 
-.produkt-pfeil { position: relative; }
 .produkt-pfeil.aus { visibility: hidden; }   /* bei nur einem Foto: Platz bleibt, Pfeil unsichtbar */
 
 /* Symbol über dem Hover-Kreis; Drehung nur am Symbol, nicht am Kreis */
 .produkt-pfeil img:not(.back-hover-circle) {
   position: relative;
   z-index: 1;
-  height: 16px;
   width: auto;
-  filter: brightness(0) invert(1);
 }
 
 .produkt-pfeil-next img:not(.back-hover-circle) { transform: rotate(180deg); }
@@ -673,23 +628,16 @@ body::before {
   opacity: 1;
 }
 
-.produkt-pfeil:hover img:not(.back-hover-circle) {
-  filter: var(--terra-filter);
-}
 
 /* Foto kann jetzt größer werden (keine Pfeilzeile mehr darunter); Breite inkl. Pfeile bleibt im Blob */
-.produkt-foto-wrap { --foto: min(calc(var(--h) * 0.78), calc(var(--w) * 0.72)); }
 
 @media (max-width: 768px) {
-  .produkt-foto-wrap { --foto: min(calc(var(--h) * 0.78), calc(var(--w) * 0.66)); }
   .produkt-pfeil { width: 36px; }
 }
 
 /* Foto nochmals größer: bis 80 % der Pop-up-Breite (Pfeile daneben), Höhe bis 82 % */
-.produkt-foto-wrap { --foto: min(calc(var(--h) * 0.82), calc(var(--w) * 0.80)); }
 
 @media (max-width: 768px) {
-  .produkt-foto-wrap { --foto: min(calc(var(--h) * 0.78), calc(var(--w) * 0.68)); }
 }
 
 /* Rechter Pfeil: nur das Symbol wird gedreht, der Hover-Kreis behält seine eigene Grundstellung */
@@ -720,10 +668,8 @@ body::before {
 }
 
 /* Foto darf breiter werden, die Pfeile brauchen keinen eigenen Platz mehr daneben */
-.produkt-foto-wrap { --foto: min(calc(var(--h) * 0.84), calc(var(--w) * 0.88)); }
 
 @media (max-width: 768px) {
-  .produkt-foto-wrap { --foto: min(calc(var(--h) * 0.78), calc(var(--w) * 0.84)); }
 }
 
 /* ── Hover-Beschriftung wie bei deinen anderen Buttons: Text gleitet seitlich neben dem Symbol ein ── */
@@ -759,7 +705,6 @@ body::before {
 .produkt-foto-wrap { --foto: min(calc(var(--h) * 0.83), calc(var(--w) * 0.88)); }
 
 @media (max-width: 768px) {
-  .produkt-foto-wrap { --foto: min(calc(var(--h) * 0.78), calc(var(--w) * 0.84)); }
 }
 
 /* ══════════ HANDY ══════════ */
@@ -785,7 +730,7 @@ body::before {
   /* Unten: die Welle samt Männchen kommt 1:1 von der Über-uns-Seite (.ueber-boden-welle, Burger-Button).
      Die eigene Werke-Welle fällt am Handy weg, der Hinweis liegt links auf der Bodenwelle, der Pfeil in der Mitte. */
   .werke-wave { display: none; }
-  .werke-scroll-prompt-wrap { z-index: 45; height: 60px; bottom: env(safe-area-inset-bottom, 0px); }
+  .werke-scroll-prompt-wrap { z-index: 45; height: 60px; }
   /* Text links auf der Welle (wie "Wischen, um zu Fred zu kommen"), Pfeil in der Bildschirmmitte */
   .werke-scroll-prompt-wrap .scroll-prompt {
     position: absolute;
@@ -897,7 +842,6 @@ body::before {
     padding: 0 0 13%;
   }
   .produkt-step { width: 70%; }
-  .produkt-illu-wrap { width: calc(var(--h) * 0.3); height: calc(var(--h) * 0.3); }
   .produkt-btn-fotos { margin-top: 8px; padding: 5px 16px; font-size: 13px; }
   .produkt-titel { margin-top: 8px; font-size: clamp(18px, 5.4vw, 22px); line-height: 1.15; }
   .produkt-jahr { margin-top: 2px; font-size: 14px; }
@@ -986,11 +930,8 @@ body::before {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
     margin: 0;
-    padding: 0;
     background: none;
-    pointer-events: none;
   }
   .werk-punkte[hidden] { display: none; }
   .werk-punkt {
@@ -1335,4 +1276,83 @@ body::before {
 @media (max-width: 768px) {
   .werk-foto-overlay .werk-punkte:has(.keine-fotos) { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 0; }
   .werk-punkte .keine-fotos { line-height: 1.3; }
+}
+
+/* ── Hover (Computer): der Blob hinter dem Werk ist groß genug für Werk UND Titel; der Titel steht im Blob unter dem Werk,
+      die schwebende weiße Text-Pille entfällt ── */
+@media (min-width: 769px) {
+  .regal-produkt .produkt-blob {
+    width: auto;
+    height: max(135%, 9vw);   /* groß genug für Werk und Titel, auch bei kleinen Werken */
+    aspect-ratio: 1;
+    bottom: -2.4vw;           /* reicht unter das Werk, dort steht der Titel */
+    transform-origin: 50% 80%;
+  }
+  .regal-produkt .produkt-label {
+    top: calc(100% + 0.35vw);
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    color: var(--terra);
+    font-size: clamp(11px, 0.85vw, 15px);
+    line-height: 1.15;
+    white-space: nowrap;
+    text-align: center;
+    z-index: 1;
+  }
+}
+
+/* Hover-Titel: lange Namen umbrechen (max. 2 Zeilen) statt aus dem Blob zu laufen; Blob dafür etwas tiefer und größer */
+@media (min-width: 769px) {
+  .regal-produkt .produkt-label { white-space: normal; width: 7.6vw; max-width: 7.6vw; }
+  .regal-produkt .produkt-blob { height: max(155%, 11vw); bottom: -3.6vw; }
+}
+
+/* Das Werk unter der Maus samt Blob und Titel liegt über allen anderen Werken */
+.regal-produkt { z-index: 1; }
+.regal-produkt:hover, .regal-produkt:focus-visible { z-index: 20; }
+
+/* Breite, runde Werke brauchen einen größeren Kreis (der Kreis richtet sich sonst nach der Höhe) */
+@media (min-width: 769px) {
+  .regal-produkt[data-produkt="pusteblume-gross"] .produkt-blob,
+  .regal-produkt[data-produkt="pusteblume-klein"] .produkt-blob { height: max(190%, 11vw); bottom: -4.2vw; }
+}
+
+/* ── Handy: zeigen, dass man die Werke antippen kann ──
+   1) Kommt ein Werk ins Bild, hüpft es einmal kurz hoch (nacheinander, wie zum Anklopfen)
+   2) Beim Antippen erscheint sofort der Kreis dahinter (wie beim Hover am Computer) */
+@media (max-width: 768px) {
+  @keyframes werk-hupf {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    35% { transform: translateX(-50%) translateY(-9px); }
+    60% { transform: translateX(-50%) translateY(0); }
+    75% { transform: translateX(-50%) translateY(-3px); }
+  }
+  .regal-wrap-mobil .regal-produkt.hupf { animation: werk-hupf 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+  .regal-wrap-mobil .regal-produkt:active .produkt-blob {
+    transform: translateX(-50%) scale(1.15);
+    opacity: 1;
+    transition: transform 0.15s ease-out, opacity 0.1s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .regal-wrap-mobil .regal-produkt.hupf { animation: none; } }
+
+/* Handy: beim Antippen wie am Computer – großer Kreis mit dem Titel darin */
+@media (max-width: 768px) {
+  .regal-wrap-mobil .regal-produkt .produkt-blob { width: auto; height: max(155%, 30vw); aspect-ratio: 1; bottom: -9vw; transform-origin: 50% 80%; }
+  .regal-wrap-mobil .regal-produkt[data-produkt^="pusteblume"] .produkt-blob { height: max(190%, 30vw); bottom: -11vw; }
+  .regal-wrap-mobil .regal-produkt .produkt-label {
+    display: block;
+    top: calc(100% + 1.2vw);
+    padding: 0;
+    background: none;
+    color: var(--terra);
+    font-size: 13px;
+    line-height: 1.15;
+    white-space: normal;
+    width: 24vw;
+    text-align: center;
+  }
+  .regal-wrap-mobil .regal-produkt:active { z-index: 20; }
+  .regal-wrap-mobil .regal-produkt:active .produkt-label { opacity: 1; transition: opacity 0.1s ease-out; }
 }

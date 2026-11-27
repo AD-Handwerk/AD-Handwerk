@@ -739,7 +739,6 @@ body {
   bottom: 2.6vw;   /* Zurück und Schließen unten mittig, wie am Handy */
   left: 50%;
   transform: translateX(-50%);
-  display: flex;
   gap: 0.5vw;
   z-index: 3;
 }
@@ -1297,7 +1296,6 @@ body {
     transform: translate(var(--odx, 0px), var(--ody, 0px)) scale(0);
     transform-origin: 50% 50%;
     opacity: 1;
-    transition: transform 0.5s cubic-bezier(0.34, 1.35, 0.64, 1);
   }
   .home-popup.visible { transform: translate(var(--odx, 0px), var(--ody, 0px)) scale(1); }
   .home-popup-link { display: block; width: 66%; text-align: center; margin-top: -6%; }
@@ -1327,7 +1325,6 @@ body {
     margin-top: 18px;
     padding: 9px 24px;
     border: 1.5px solid var(--weiss);
-    border-radius: 999px;
     color: var(--weiss);
     font-family: 'AD-Unghia', sans-serif;
     font-size: clamp(14px, 4.2vw, 17px);
@@ -1647,8 +1644,7 @@ body {
     left: auto;
     bottom: auto;
     transform: none;
-    width: 100%;
-    height: 70px;   /* fest statt 15vh: auf langen Handys würde der Fuß sonst höher und die Punkte zu weit oben */
+    width: 100%;   /* fest statt 15vh: auf langen Handys würde der Fuß sonst höher und die Punkte zu weit oben */
     opacity: 1;
     visibility: visible;
     pointer-events: all;
@@ -1662,7 +1658,6 @@ body {
 
   .impressum-content {
     position: absolute;
-    bottom: 0;
     left: -30vw;
     width: 160vw;
     height: 70px;   /* fest statt 15vh: auf langen Handys würde der Fuß sonst höher und die Punkte zu weit oben */
@@ -2234,3 +2229,92 @@ html, body { overflow-x: hidden; }                       /* ältere iOS-Versione
   .home-popup-cta:hover { animation: none; }
 }
 
+
+/* ── Kontakt-Block (Startseite unter der Geschichte, Über uns unter dem Text): Adresse, E-Mail, Telefon direkt sichtbar ── */
+.kontakt-block {
+  margin: 3.5vw auto 0;
+  text-align: center;
+  font-family: 'AD-Unghia', sans-serif;
+  color: var(--taupe);
+  pointer-events: auto;
+}
+.kontakt-block-titel { font-size: clamp(18px, 1.4vw, 26px); color: var(--terra); margin: 0 0 0.6em; }
+.kontakt-block-zeilen { font-size: clamp(15px, 1vw, 19px); line-height: 1.7; margin: 0; }
+.kontakt-block-zeilen a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+.kontakt-block-zeilen a:hover { color: var(--terra); }
+.kontakt-block-hinweis { font-size: clamp(13px, 0.85vw, 16px); opacity: 0.8; margin: 0.6em 0 0; }
+.ueber-text .kontakt-block { text-align: left; margin-top: 2.5vw; }
+@media (max-width: 768px) {
+  .kontakt-block { margin-top: 12vw; }
+  .ueber-text .kontakt-block { text-align: center; margin-top: 10vw; }
+  .kontakt-block-titel { font-size: var(--fs-label, 20px); }
+  .kontakt-block-zeilen { font-size: var(--fs-body, 17px); }
+  .kontakt-block-hinweis { font-size: var(--fs-small, 15px); }
+}
+
+/* Kontakt-Block: dieselben Pillen-Buttons wie im Impressum (Terracotta auf Beige), untereinander */
+.kontakt-buttons { display: flex; flex-direction: column; align-items: center; gap: 0.8vw; }
+.ueber-text .kontakt-buttons { align-items: flex-start; }
+.kontakt-block .kontakt-btn { color: var(--terra); border-color: var(--terra); font-size: clamp(13px, 0.9vw, 17px); padding: 0.55vw 2vw; width: 18vw; min-width: 230px; }
+.kontakt-block .kontakt-btn:hover { background: var(--terra); color: #F7F5F2; }
+@media (max-width: 768px) {
+  .kontakt-buttons, .ueber-text .kontakt-buttons { align-items: center; gap: 10px; }
+  .kontakt-block .kontakt-btn { width: 80vw; min-width: 0; padding: 0 20px; }
+}
+
+/* Kontakt-Block: mehr Luft zwischen Überschrift und Buttons */
+.kontakt-block .kontakt-block-titel { margin-bottom: 1.2em; }
+.kontakt-block .kontakt-block-hinweis { margin: 0 0 1.6em; }   /* Hinweis direkt unter der Überschrift, darunter Luft zu den Buttons */
+
+/* Computer: Kontakt-Buttons nebeneinander */
+@media (min-width: 769px) {
+  .kontakt-buttons { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.8vw; }
+  .ueber-text .kontakt-buttons { justify-content: flex-start; }
+  .kontakt-block .kontakt-btn { width: auto; min-width: 0; padding: 0.55vw 1.6vw; white-space: nowrap; }
+}
+
+.kontakt-block-gruss { line-height: 1.6; margin: 1.6em 0 0; font-size: clamp(14px, 0.95vw, 18px); }
+
+/* Startseite: Kontakt direkt unter „Doris & Fred“, vor der Fußnote */
+.storyboard-signature + .kontakt-block { margin-bottom: 3vw; }
+@media (max-width: 768px) { .storyboard-signature + .kontakt-block { margin-bottom: 10vw; } }
+
+/* Startseite: Gruß direkt unter „Doris & Fred“, über den Buttons */
+.kontakt-gruss-oben { margin: 0 0 1.6em; }
+
+/* Startseite: Gruß direkt unter der Signatur, dann Abstand, dann Buttons */
+.storyboard-signature + .kontakt-block { margin-top: 0.6vw; }
+.kontakt-gruss-oben { margin: 0 0 2.2vw; }
+@media (max-width: 768px) { .storyboard-signature + .kontakt-block { margin-top: 3vw; } .kontakt-gruss-oben { margin-bottom: 7vw; } }
+
+/* Handy: Kontakt-Buttons gleich groß wie im Impressum (Schrift 16 px, 44 px hoch) */
+@media (max-width: 768px) {
+  .kontakt-block .kontakt-btn { font-size: var(--fs-ui, 16px); min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .kontakt-block-gruss { font-size: var(--fs-body, 17px); }
+}
+
+
+/* Über uns: Kontakt unter Bild und Text, mittig wie auf der Startseite */
+.kontakt-block-ueber { position: relative; z-index: 3; margin: 2vw auto 4vw; text-align: center; }
+.kontakt-block-ueber .kontakt-buttons { justify-content: center; align-items: center; }
+@media (max-width: 768px) { .kontakt-block-ueber { margin: 4vw auto 22vw; } }
+
+/* Kontakt: Überschrift, direkt darunter der Gruß */
+.kontakt-block .kontakt-block-titel + .kontakt-gruss-oben { margin-top: 0; }
+.kontakt-block .kontakt-block-titel { margin-bottom: 0.35em; }
+
+/* Über uns: mehr Luft zwischen Bild und Kontakt */
+.kontakt-block-ueber { margin-top: 6vw; }
+@media (max-width: 768px) { .kontakt-block-ueber { margin-top: 16vw; } }
+
+/* Startseite: ist unten das Impressum eingeblendet, verschwindet der kleine 27.11.-Kreis
+   (sonst schaut er beim Überscrollen am iPhone unter dem Impressum hervor) */
+@media (max-width: 768px) {
+  .home-popup { transition: background 0.3s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease; }
+  body:has(#impressum.visible) .home-popup.docked,
+  .home-popup.docked.nah-unten { opacity: 0; pointer-events: none; transition: opacity 0s; }   /* schon kurz vor dem Seitenende sofort weg */
+}
+
+/* (Home) auf der Startseite antippbar (führt zum Menü) */
+.start-nav-home { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; z-index: 5; }
+.start-nav-home:active { opacity: 0.65; }

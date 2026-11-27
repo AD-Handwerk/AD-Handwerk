@@ -466,10 +466,6 @@ body.lights-out .lampen-schein {
 }
 
 .ueber-rahmen-wrap {
-  position: relative;
-  width: 50vw;
-  flex-shrink: 0;
-  margin-left: 0;
   margin-right: -6vw;
 }
 
@@ -1413,3 +1409,11 @@ body.lights-out .lampen-schein {
   .mm-boden .foto-boden-fuell { background: #F7F5F2; height: calc(160px + env(safe-area-inset-bottom, 0px)); }   /* Lage der Welle im Menü: größer heißt höher (auf Terracotta braucht sie etwas mehr Höhe, damit man sie sieht) */
   .mm-boden .foto-boden-kante svg path { fill: #F7F5F2; }
 }
+
+
+/* Rahmen-Grafik hat jetzt ein durchsichtiges Fenster: Rahmen (mit Lampe) liegt VOR dem Foto */
+.ueber-rahmen { z-index: 3; pointer-events: none; }
+.ueber-foto { z-index: 2; }
+
+/* Lampe ist klickbar */
+.lampen-btn { cursor: pointer; -webkit-tap-highlight-color: transparent; }
